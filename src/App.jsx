@@ -40,7 +40,7 @@ export default function App() {
       <section className="mx-auto max-w-6xl px-4 py-seccion">
         <h1 className="font-titulo text-4xl font-extrabold text-roca md:text-6xl lg:text-7xl dark:text-nube">
           La música que suena
-          <span className="block text-platano dark:text-lava">
+          <span className="block text-atlantico dark:text-lava">
             desde el Teide hasta el mar
           </span>
         </h1>
