@@ -4,15 +4,15 @@
 
 @theme {
   /*modo claro*/
-  --color-atlantico: #1d4ed8;
+  --color-atlantico: #0b3a5c;
   --color-nube: #fafafa;
   --color-platano: #facc15;
 
   /*modo oscuro*/
-  --color-roca: #14110f;
-  --color-roca-claro: #26201c;
-  --color-lava: #ff5a1f;
-  --color-mar: #0b3a5c;
+  --color-roca: #1a1d23;
+  --color-roca-claro: #272b33;
+  --color-lava: #e8743b;
+  --color-mar: #3f6bb5;
 
   --font-titulo: "Bricolage Grotesque", sans-serif;
   --font-texto: "DM Sans", sans-serif;
