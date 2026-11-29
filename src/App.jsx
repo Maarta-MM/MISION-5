@@ -14,14 +14,14 @@ export default function App() {
   return (
     <>
       <header className="border-b-4 border-atlantico bg-nube text-roca dark:border-mar dark:bg-roca dark:text-nube">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between p-4">
-          <span className="font-titulo text-xl font-extrabold">
+        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 p-4">
+          <span className="font-titulo text-lg font-extrabold leading-tight md:text-xl">
             Sonidos de las Islas
           </span>
           <div className="flex items-center gap-2">
             <a
               href="#artistas"
-              className="rounded-full bg-platano px-4 py-2 text-sm font-medium text-roca dark:bg-lava"
+              className="rounded-full bg-platano px-3 py-2 text-sm font-medium text-roca md:px-4 dark:bg-lava"
             >
               Ver artistas
             </a>
