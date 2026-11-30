@@ -56,3 +56,6 @@ Me generó esto y no lo cambié mucho más, son dos circulos superpuestos, uno m
 
 ## Autopsia
 
+Decidí utilizar el color plátano como acento dentro de mi página web. Si que es verdad que una persona normal puede ver perfectamente el color contra un fondo blanco tal vez podría haber usado otro color. Esta decisión la tomé teniendo en cuenta los colores de la bandera de las islas blanca, azul y amarilla, mientras que la decisión de los colores de la versión oscura la decidí cogiendo los mismos colores pero aclarandolos o oscureciendolos como vi oportuno, el blanco se convirtió en ese color roca para el fondo especialmente, el azul en uno más claro para un mayor contraste y finalmente el amarillo por un color más anaranjado para representar de forma simbólica la lava.
+
+Otra cosa que hay en mi código es la repetición de las clases. Por ejemplo los botones son siempre iguales (a excepción del del modo oscuro) y sus className también, por lo tanto podría haber sacado un componente de ahí para evitar la duplicación de código y que fuera más fácil de manejar cada vez que quisiera cambiarlo.
