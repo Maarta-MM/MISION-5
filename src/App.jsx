@@ -1,14 +1,23 @@
 import {artistas} from './data/artistas'
 import TarjetaArtista from "./components/TarjetaArtista"
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+
+function temaInicial() {
+  const guardado = localStorage.getItem('tema')
+  if (guardado) return guardado === 'oscuro'
+  return window.matchMedia('(prefers-color-scheme: dark)').matches
+}
 
 export default function App() {
-  const [oscuro, setOscuro] = useState(false)
+  const [oscuro, setOscuro] = useState(temaInicial)
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', oscuro)
+    localStorage.setItem('tema', oscuro ? 'oscuro' : 'claro')
+  }, [oscuro])
 
   function cambiarTema() {
-    const nuevo = !oscuro
-    setOscuro(nuevo)
-    document.documentElement.classList.toggle('dark', nuevo)
+    setOscuro(!oscuro)
   }
 
   return (
@@ -37,17 +46,34 @@ export default function App() {
         </nav>
       </header>
 
-      <section className="mx-auto max-w-6xl px-4 py-seccion">
-        <h1 className="font-titulo text-4xl font-extrabold text-roca md:text-6xl lg:text-7xl dark:text-nube">
-          La música que suena
-          <span className="block text-atlantico dark:text-lava">
-            desde el Teide hasta el mar
-          </span>
-        </h1>
-        <p className="mt-6 max-w-xl text-lg md:text-xl">
-          De la tradición de los timples a la escena urbana más fresca: un paseo
-          por los artistas que ponen a Canarias en el mapa.
-        </p>
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-seccion lg:grid-cols-2">
+        <div>
+          <h1 className="font-titulo text-4xl font-extrabold text-roca md:text-6xl lg:text-7xl dark:text-nube">
+            La música que suena
+            <span className="block text-atlantico dark:text-lava">
+              desde el Teide hasta el mar
+            </span>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg md:text-xl">
+            De la tradición de los timples a la escena urbana más fresca: un paseo
+            por los artistas que ponen a Canarias en el mapa.
+          </p>
+          <a
+            href="#artistas"
+            className="mt-8 inline-block rounded-full bg-platano px-6 py-3 font-medium text-roca dark:bg-lava"
+          >
+            Descubre los artistas
+          </a>
+        </div>
+        
+        <div
+          aria-hidden="true"
+          className="relative mx-auto aspect-square w-full max-w-sm"
+        >
+          <div className="absolute inset-0 rounded-full bg-atlantico/90 dark:bg-mar" />
+          <div className="absolute right-4 top-4 size-24 rounded-full bg-platano dark:bg-lava md:size-32" />
+        </div>
+
       </section>
 
       <section id="artistas" className="mx-auto max-w-6xl px-4 pb-seccion">
