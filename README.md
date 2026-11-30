@@ -1,19 +1,58 @@
-# React + Vite
+# MISION 5
+## Uso de la IA - Claude
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Tema oscuro, prompt: "como puedo hacer un boton que pase toda la pagina de un modo claro a un modo oscuro con tailwindcss"
 
-Currently, two official plugins are available:
+Esto es lo que me devolvió la IA:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```css
+@custom-variant dark (&:where(.dark, .dark *));
+```
 
-## React Compiler
+```jsx
+import { useState, useEffect } from 'react'
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+export default function ThemeToggle() {
+  const [dark, setDark] = useState(
+    () => localStorage.theme === 'dark' ||
+      (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)
+  )
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark)
+    localStorage.theme = dark ? 'dark' : 'light'
+  }, [dark])
 
-## Expanding the ESLint configuration
+  return (
+    <button
+      onClick={() => setDark(!dark)}
+      className="rounded-lg bg-gray-200 px-4 py-2 dark:bg-gray-700 dark:text-white"
+    >
+      {dark ? '☀️ Claro' : '🌙 Oscuro'}
+    </button>
+  )
+}
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Mi siguiente pregunta a esta fue como funcionaba lo del css, que significaba. Yo logré entender que la línea significa que se aplica "dark" cuando un elemento o su ancestro tenga clase dark. O sea, cuando al final del className de un elemento con todo los colores, las fuentes y espaciados se pone dark: y el color que quieres que tenga cuando cambias al tema oscuro. 
+
+Como se podrá comparar y comprobar yo decidí hacerlo un poco más segmentado, lo que la IA me dió como una funcion entera, yo la introduje en App.jsx separando la función que hay dentro del useState para que se guarde el tema en el local storage. Aparte de mantener mi código en español.
+
+Bloque decorativo.
+
+Como no sabía que hacer para hacer más interesante la página le pedí a la IA que me generara algo ilustrativo que pudiera insertar. prompt: "hazme algo sencillo que pueda meter como toque ilustrativo en un proyecto de tailwindcss de canarias"
+
+```js
+<div
+    aria-hidden="true"
+    className="relative mx-auto aspect-square w-full max-w-sm"
+>
+    <div className="absolute inset-0 rounded-full bg-atlantico/90 dark:bg-mar" />
+    <div className="absolute right-4 top-4 size-24 rounded-full bg-platano dark:bg-lava md:size-32" />
+</div>
+```
+
+Me generó esto y no lo cambié mucho más, son dos circulos superpuestos, uno más grande que el otro representando el mar y el sol, o la lava en caso del modo oscuro, de las islas.
+
+## Autopsia
+
