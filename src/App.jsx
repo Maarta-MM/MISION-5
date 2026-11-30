@@ -1,6 +1,7 @@
 import {artistas} from './data/artistas'
 import TarjetaArtista from "./components/TarjetaArtista"
 import { useState, useEffect } from 'react'
+import { sonidos } from './data/sonidos'
 
 function temaInicial() {
   const guardado = localStorage.getItem('tema')
@@ -87,6 +88,45 @@ export default function App() {
           ))}
         </div>
       </section>
-    </>
+
+      <section className="mx-auto max-w-6xl px-4 pb-seccion">
+        <h2 className="mb-8 font-titulo text-3xl font-extrabold md:text-4xl">
+          Tres formas de sonar a Canarias
+        </h2>
+
+        <div className="grid gap-8 md:grid-cols-3">
+          {sonidos.map((sonido) => (
+            <div key={sonido.id} className="border-t-4 border-platano pt-4 dark:border-lava">
+              <span className="font-titulo text-4xl font-extrabold text-atlantico dark:text-lava">
+                {sonido.numero}
+              </span>
+              <h3 className="mt-2 font-titulo text-2xl font-extrabold">{sonido.titulo}</h3>
+              <p className="mt-2 text-roca/80 dark:text-nube/80">{sonido.texto}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-atlantico text-nube dark:bg-mar">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-seccion md:flex-row md:items-center md:justify-between">
+          <h2 className="max-w-md font-titulo text-3xl font-extrabold md:text-4xl">
+            ¿Te sabe a poco? Hay mucho más en las islas.
+          </h2>
+          <a
+            href="#artistas"
+            className="rounded-full bg-platano px-6 py-3 font-medium text-roca dark:bg-lava"
+          >
+            Volver a los artistas
+          </a>
+        </div>
+      </section>
+
+      <footer className="border-t border-atlantico/20 dark:border-nube/20">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm md:flex-row md:justify-between">
+          <p>© 2026 Sonidos de las Islas</p>
+          <p>Hecho con React y Tailwind CSS v4</p>
+        </div>
+      </footer>
+          </>
   )
 }
